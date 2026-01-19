@@ -1,0 +1,111 @@
+#include <stdio.h>
+#include <string.h>
+
+#define p printf
+#define s scanf
+
+int ticket_number, date_depart, time_depart;
+int ticket_fare, misc_fare, net_fare;
+char name[50], repeat;
+char destination[20];
+char dist_code;
+
+void heading();
+void ticket();
+void output();
+
+int main()
+{
+    do {
+        heading();
+        ticket();
+        p("\n\n\n\n\n\n\n\n\n\n\n\n\n");
+        output();
+
+        p("\nDo you want to repeat? : (Y/N) ");
+        s(" %c", &repeat);  // note the space before %c to consume newline
+        p("\n\n\n\n\n\n\n\n\n\n\n\n\n");
+    } while (repeat == 'Y' || repeat == 'y');
+    
+    p("Programmers Name : Garcia, JHON James Eduard A.");
+    return 0;
+}
+
+void heading()
+{
+    p("No One Travel Agency");
+    p("\n\tTicketing Office");
+    p("\n\t\t\t\t\tMakati\n\n");
+}
+
+void ticket()
+{
+    p("\nTicket Number:   ");
+    s("%d", &ticket_number);
+
+    p("\nPassenger Name:   ");
+    s("%s", name);
+
+    p("\nDate Departure:   ");
+    s("%d", &date_depart);
+    
+    p("\nPlease use military time");
+    p("\nTime Departure:   ");
+    s("%d", &time_depart);
+
+    p("\nTicket Fare:   ");
+    s("%d", &ticket_fare);
+
+    p("\nMiscellaneous Fare:   ");
+    s("%d", &misc_fare);
+
+    net_fare = ticket_fare + misc_fare;
+
+    p("\nP [Palawan] D [Davao] B [Bohol]");
+    p("\nS [Batanes] C [Cebu] I [Iloilo]");
+    p("\nDistination Code:   ");
+    s(" %c", &dist_code);  // note the space before %c to consume newline
+
+    switch(dist_code) {
+        case 'p': 
+        case 'P': 
+          strcpy(destination, "Palawan"); 
+          break;
+        case 'd': 
+        case 'D': 
+          strcpy(destination, "Davao"); 
+          break;
+        case 'b': 
+        case 'B': 
+          strcpy(destination, "Bohol"); 
+          break;
+        case 's': 
+        case 'S': 
+          strcpy(destination, "Batanes"); 
+          break;
+        case 'c': 
+        case 'C': 
+          strcpy(destination, "Cebu"); 
+          break;
+        case 'i': 
+        case 'I': 
+          strcpy(destination, "Iloilo"); 
+          break;
+        default: 
+          strcpy(destination, "Unknown"); 
+          break;
+    }
+}
+
+void output()
+{
+    heading();
+    p("\nTicket Number:   %d", ticket_number);  
+    p("\nPassenger Name:   %s", name);
+    p("\nDate Departure:   %d", date_depart);
+    p("\nTime Departure:   %d", time_depart);
+    p("\nTicket Fare:   %d", ticket_fare);
+    p("\nMiscellaneous Fare:   %d", misc_fare);
+    p("\nNet Fare:   %d", net_fare);
+    p("\nDistination:   %s", destination);
+}

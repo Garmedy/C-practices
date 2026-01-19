@@ -1,0 +1,68 @@
+#include <stdio.h>
+#define s scanf
+#define p printf
+//Compiler version gcc  6.3.0
+
+int main()
+{
+  
+  int emp_number;
+  float basic_salary, over_salary, gross_pay;
+  float sss, tax, total_deduct, payed;
+  char emp_name[15], pos_code;
+  
+  p("RCM CORPORATION\n\t\t\tPasig\n");
+  
+  p("EMP number: ");
+  s("%d", &emp_number);
+  
+  p("\nEMP name: ");
+  s("%s", &emp_name);
+  
+  p("\nPOSITION CODE ONLY CONSIST OF |M|S|P|E|");
+  p("\nPosition Code: ");
+  s("%s", &pos_code);
+  
+  if (pos_code == 'M' || pos_code == 'm')
+  {
+    p("\nPosition: Manager");
+  }
+  else if (pos_code == 'S' || pos_code == 's')
+  {
+    p("\nPosition: System Analys");
+  }
+  else if (pos_code == 'P' || pos_code == 'p')
+  {
+    p("\nPosition: Programmer");
+  }
+  else if (pos_code == 'E' || pos_code == 'e')
+  {
+    p("\nPosition: Encoder");
+  }
+  else{
+    p("\nno assigned position");
+  }
+  
+  p("\nBasic Salary:  ");
+  s("%f", &basic_salary);
+  
+  p("\nOvertime Salary:  ");
+  s("%f", &over_salary);
+  
+  gross_pay = (basic_salary + over_salary);
+  p("\nGross Pay:  %.2f", gross_pay);
+  
+  p("\nSSS:  ");
+  s("%f", &sss);
+  
+  p("\nTAX:  ");
+  s("%f", &tax);
+  
+  total_deduct = sss + tax;
+  p("\nTotal Deduction:  %.2f", total_deduct);
+  
+  payed = gross_pay - total_deduct;
+  p("\nNet Pay:  %.2f", payed);
+  
+  p("\nProgrammers Name: GARCIA, JHON JAMES EDUARD");
+}
